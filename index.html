@@ -87,6 +87,7 @@ footer a{color:inherit}summary{cursor:pointer;min-height:44px;display:flex;align
 <li><a href="https://commons.wikimedia.org/wiki/File:Tokyo_Chikuyotei_Unadon01s2100.jpg">장어덮밥(예시)</a>: 663highland, <a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Torii_on_Lake_Ashi_@_Hakone_Shrine_(13776878594).jpg">아시노호 도리이</a>: Guilhem Vellut, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Raw_wagyu_at_Yakiniku_Inoue%2C_Ginza%2C_Tokyo%2C_2024.jpg">와규(예시)</a>: Brianhliou, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Matsusaka_Beef_tongue_of_Korean_barbecue.jpg">우설(예시)</a>: Akahito Yamabe, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Yakiniku_002.jpg">야키니쿠(예시)</a>: Jonathan Lin, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_at_night_from_Asakusa_June_2025.jpg">스카이트리</a>: 4300streetcar, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Numazu_Deepblue_Aquarium_20200816_01.jpg">심해수족관</a>: 先従隗始, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
@@ -116,11 +117,13 @@ const days = [
     ['16:25', '잇수 호텔 도착', '베스트 웨스턴 호텔 피노 도쿄 아키하바라. 게이세이 우에노역에서 도보 15분. 택트와 합류, 체크인', { map: HOTEL }],
     ['17:00', '김형, 도촌 호텔 도착', '게이세이 우에노역에서 도보 15분. 전원 합류, 체크인', { map: HOTEL }],
     ['17:45', '다 같이 외출', '아키하바라로 이동'],
-    { id: 'd1-dinner', t: '18:00', name: '저녁 야키니쿠', sub: '두 곳 모두 1/1 영업 공지 확인. 예약 전', pick: [
+    { id: 'd1-dinner', t: '18:00', name: '저녁 야키니쿠', sub: 'A안, B안은 1/1 영업 공지 확인. 모두 예약 전', pick: [
       ['니쿠야 요코초', '와규 무제한 100분, 진열장에서 직접 고르기. 11:30~22:00 영업, 20:00까지 입장', { id: 'nikuya', map: '和牛放題の殿堂 肉屋横丁 秋葉原店', addr: '東京都千代田区外神田1-18-19 BiTO AKIBA 3F', book: 'https://tabelog.com/tokyo/A1310/A131001/13252988/', photo: 'https://tabelog.com/tokyo/A1310/A131001/13252988/dtlphotolst/smp2/', img: 'wagyu', alt: '구이용 와규 예시 사진', ex: 1,
         price: [['국산소 무제한, 술 포함', '6,300엔'], ['와규 무제한, 음료 포함', '7,300엔'], ['와규 무제한, 술 포함', '8,300엔'], ['고베규 무제한, 음료 포함', '15,000엔']] }],
       ['유야케코야케', '흑모와규 단품과 무제한. 1/4까지 무휴', { id: 'yuyake', map: '焼肉 ゆう焼けこやけ 湯島3-36-9', addr: '東京都文京区湯島3-36-9', book: 'https://www.hotpepper.jp/strJ003433416/', photo: 'https://tabelog.com/tokyo/A1311/A131101/13279198/dtlphotolst/smp2/', img: 'yakiniku', alt: '야키니쿠 예시 사진', ex: 1,
-        price: [['모둠구이 단품', '3,498엔~'], ['와규 상갈비 단품', '2,508엔'], ['무제한 120분, 술 포함', '7,150엔~'], ['연말 코스, 육회와 고기초밥', '7,980엔']] }]] },
+        price: [['모둠구이 단품', '3,498엔~'], ['와규 상갈비 단품', '2,508엔'], ['무제한 120분, 술 포함', '7,150엔~'], ['연말 코스, 육회와 고기초밥', '7,980엔']] }],
+      ['야키니쿠 요코초 아키하바라 본점', '아키하바라역 1분, 와규 무제한. 12:00~24:00 영업. 1/1 온라인 예약 열림, 영업 공지는 없어 확인 필요', { id: 'yokocho', map: '焼肉横丁 秋葉原本店 神田佐久間町1-15', addr: '東京都千代田区神田佐久間町1-15 川初ビル4F', book: 'https://tabelog.com/kr/tokyo/A1310/A131001/13326155/', photo: 'https://tabelog.com/tokyo/A1310/A131001/13326155/dtlphotolst/smp2/', img: 'gyutan', alt: '구이용 우설 예시 사진', ex: 1,
+        price: [['와규 무제한 90분, 음료 별도', '3,980엔'], ['국산소 무제한 90분', '4,500엔'], ['우설 무제한 90분, 술 포함', '5,000엔'], ['흑모와규 무제한 2시간, 술 포함', '6,000엔']] }]] },
     { id: 'd1-night', t: '20:00', name: '저녁 먹고 구경, 2차', sub: '전자상가는 일찍 닫을 수 있음', pick: [
       ['아키하바라 전자상가', '피규어와 오락실 구경', { id: 'denki', map: '秋葉原電気街', addr: '東京都千代田区外神田1丁目 일대', img: 'akiba', alt: '아키하바라 전자상가 거리', price: [['구경', '무료']] }],
       ['간다묘진 새해 참배', '저녁 참배 시간 당일 확인', { id: 'kanda', map: 'https://www.google.com/maps?cid=17552749546243718283', addr: '東京都千代田区外神田2-16-2', img: 'kanda', alt: '간다묘진 본전', price: [['참배', '무료']] }],
