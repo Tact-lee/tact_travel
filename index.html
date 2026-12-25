@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>2027 신년 도쿄 여행</title>
+<meta name="claude:search" content="2027년 1월 1일부터 4일까지 도쿄, 이즈, 하코네 여행 일정. 날짜별 시간표를 보고, 식사 메뉴와 관광 코스는 사진, 가격, 지도가 있는 여러 안을 비교하고, 안마다 투표하고 코멘트를 남기거나 새 안을 추가한다. 휴대폰 앱처럼 단순한 흰 화면에 주홍색 강조. 여행 계획표, itinerary.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="1월 1일부터 4일까지 도쿄, 이즈, 하코네 식사·관광 선택안">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121416);--panel:light-dark(#f3f5f7,#1c2024);--ink:light-dark(#15181c,#f1f3f5);--soft:light-dark(#59616b,#a6aeb7);--line:light-dark(#e3e7eb,#2c3238);--accent:light-dark(#c4331a,#ff8467);--tint:light-dark(#fbdfd8,#54271d);--on:light-dark(#fff,#1d0a05)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+::selection{background:var(--tint);color:var(--ink)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+body>*{max-width:600px;margin-inline:auto;padding-inline:20px}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{padding-top:20px;padding-bottom:8px}
+h1{font-size:22px;font-weight:700;letter-spacing:-.02em}
+#days{position:sticky;top:0;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-bottom:1px solid var(--line)}
+#days a{padding:12px 0 10px;text-align:center;text-decoration:none;color:var(--soft);font-weight:600;font-size:17px;font-variant-numeric:tabular-nums;border-bottom:3px solid transparent}
+#days a span{font-size:14px;font-weight:500;margin-left:4px}
+#days a[aria-current]{color:var(--ink);border-color:var(--accent)}
+main{padding-top:20px}
+.cover{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:14px;background:var(--panel)}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:18px 0 6px}
+h2{font-size:26px;font-weight:700;letter-spacing:-.025em}
+a.link{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:15px;font-weight:600;text-decoration:none;margin-right:18px}
+a.link:hover{text-decoration:underline;text-underline-offset:4px}
+.item{display:grid;grid-template-columns:52px 1fr auto;column-gap:12px;padding-block:16px;border-top:1px solid var(--line)}
+.item:first-child{border:0}
+.t{font-weight:600;font-size:15px;line-height:26px;color:var(--soft);font-variant-numeric:tabular-nums}
+h3{font-size:18px;line-height:26px;font-weight:600;letter-spacing:-.01em}
+.sub{color:var(--soft);font-size:15px}
+.links{display:flex;margin-bottom:-10px}
+.thumb{width:84px;height:84px;object-fit:cover;border-radius:10px;background:var(--panel)}
+.pick{margin-block:8px 16px;padding:16px;border-radius:14px;background:var(--panel)}
+.item:has(+.pick){padding-bottom:20px}.pick+.item{border:0}
+.ask{display:grid;grid-template-columns:auto 1fr;gap:12px}
+.opts>li{display:grid;grid-template-columns:40px 1fr auto;gap:12px;padding-block:14px;border-top:1px solid var(--line)}
+.opts{margin-top:12px}
+.more{grid-column:2/-1}
+.price{margin:0 0 6px}.price div{display:flex;justify-content:space-between;gap:16px;padding-block:5px;font-size:15px}
+.price dt{color:var(--soft)}.price dd{margin:0;flex:none;font-weight:600;font-variant-numeric:tabular-nums}
+.addr{font-size:14px;color:var(--soft)}.more .links{flex-wrap:wrap;margin:0}
+.ex{display:block;margin-top:2px;font-size:13px;color:var(--soft);text-align:center}
+details.talk summary,details.add summary{color:var(--ink);font-size:15px;font-weight:600;text-decoration:none;list-style:none}
+summary::-webkit-details-marker{display:none}
+details.talk summary::before,details.add summary::before{content:"+";width:18px;color:var(--accent);font-size:19px;line-height:1}
+details[open].talk summary::before,details[open].add summary::before{content:"−"}
+.add{border-top:1px solid var(--line);margin-bottom:-12px}.add[open]{margin-bottom:0}
+.talk li{display:flex;gap:8px;align-items:baseline;padding-block:6px;font-size:15px}.talk li p{flex:1;white-space:pre-line}.talk b{flex:none}
+form{display:grid;grid-template-columns:auto 1fr;gap:8px;padding-top:4px}.add form>:not(select,button){grid-column:1/-1}
+input,select,button{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px}
+form input{width:100%}form button{grid-column:1/-1;border:0;background:var(--accent);color:var(--on);font-weight:600;cursor:pointer}form button:disabled{opacity:.55}
+.err{grid-column:1/-1;font-size:14px;color:var(--accent)}.err:empty{display:none}
+.del{flex:none;border:0;background:none;padding:0 4px;color:var(--soft);font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.vote{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}.vote p{grid-column:1/-1;font-size:15px;font-weight:600}.vote .err{font-size:14px;font-weight:400}
+.vote button{padding:0;font-size:15px;cursor:pointer}.vote [aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:var(--on);font-weight:700}
+body:not(.live) :is(.talk,.add,.vote){display:none}body.live #off{display:none}
+.abc{align-self:start;padding:3px 0;border-radius:7px;background:var(--accent);color:var(--on);font-size:14px;font-weight:700;line-height:20px;text-align:center}
+h4{margin:0;font-size:17px;line-height:26px;font-weight:600}
+footer{padding-block:28px 48px;font-size:14px;color:var(--soft)}
+footer a{color:inherit}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}footer li{margin-bottom:4px}
+</style>
+</head>
+<body>
+<header><h1>2027 신년 도쿄 여행</h1><p class="sub">택트(운전), 김형, 도촌, 잇수</p></header>
+<nav id="days" aria-label="날짜"></nav>
+<main></main>
+<footer>
+<p id="off" role="status">투표와 코멘트 불러오는 중</p>
+<p>이동 시간은 연휴 정체 감안한 예상. 가게 연초 영업은 가기 전에 확인</p>
+<details><summary>사진 출처</summary><ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:Akihabara_Electric_Town_Street_-_31-5-2026.jpg">아키하바라</a>: BWard 1997, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Chikurin-no-komichi_20110919.jpg">대나무숲길</a>: Batholith, 퍼블릭 도메인</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Numazu_port_(75199).jpg">누마즈항</a>: Syced, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Kikuya_Ryokan_-Shuzenji_Onsen.jpg">기쿠야</a>: Richie Johns, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Lake_Ashi_%26_Mt_Fuji_%26_Hakone_Shrine.jpg">아시노호</a>: Charlie fong, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Kansuiro.jpg">간스이로</a>: sgico, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Keisei-Type-AE.jpg">스카이라이너</a>: MaedaAkihiko, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Kanda-Myojin_2012.JPG">간다묘진</a>: Kakidai, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Katsuragiyama_Ropeway.jpg">이즈 파노라마파크</a>: 작성자는 파일 페이지 참고, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:%E4%B8%89%E5%B3%B6%E3%82%B9%E3%82%AB%E3%82%A4%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF_-_panoramio_(4).jpg">미시마 스카이워크</a>: くろふね, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Tokyo_Chikuyotei_Unadon01s2100.jpg">장어덮밥(예시)</a>: 663highland, <a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Torii_on_Lake_Ashi_@_Hakone_Shrine_(13776878594).jpg">아시노호 도리이</a>: Guilhem Vellut, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Raw_wagyu_at_Yakiniku_Inoue%2C_Ginza%2C_Tokyo%2C_2024.jpg">와규(예시)</a>: Brianhliou, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Yakiniku_002.jpg">야키니쿠(예시)</a>: Jonathan Lin, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_at_night_from_Asakusa_June_2025.jpg">스카이트리</a>: 4300streetcar, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Numazu_Deepblue_Aquarium_20200816_01.jpg">심해수족관</a>: 先従隗始, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Deep-fried_horse_mackerel_lunch_002.jpg">전갱이튀김(예시)</a>: Ocdp, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Genkotsu_Humburg_Steak,_Sawayaka.jpg">사와야카 함박</a>: Miyuki Meinaka, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Nigiri_Moriawase_%28Sushi_Sei%29_%2842217840971%29.jpg">초밥(예시)</a>: Asok5, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Kakiage_don.jpg">가키아게 덮밥(예시)</a>: ノボホショコロトソ, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Tempura_and_soba_noodle_%283303131023%29.jpg">소바(예시)</a>: pelican, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Hakone-Yumoto_station_2024.jpg">하코네유모토역</a>: Smiley.toerist, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Cooking_yakitori.jpg">야키토리(예시)</a>: 竹麦魚(Searobin), <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li>
+</ul><p>크기 축소, 일부 잘라서 사용</p></details>
+</footer>
+<script>{
+const HOTEL = 'ベストウェスタンホテルフィーノ東京秋葉原', TOYOTA = 'トヨタレンタカー 上野駅前店 東京都台東区東上野3-19-10', KIKUYA = '湯回廊 菊屋 静岡県伊豆市修善寺874-1', KANSUIRO = '元湯環翠楼 神奈川県足柄下郡箱根町塔之澤88', PORT = '沼津港', PANORAMA = '伊豆パノラマパーク', MISHIMA = '三島広小路駅', SKYWALK = '三島スカイウォーク', ASHI = '箱根神社 平和の鳥居', MUSEUM = '彫刻の森美術館', YUMOTO = '箱根湯本駅', NIPPORI = '日暮里駅 東口'
+const SKYLINER = 'https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/'
+
+// 한 줄: [시간, 이름, 설명, { map: 지도 검색어, route: 운전 경유지, link: 공식 사이트, img: 사진, alt }]
+//   더 쓸 수 있는 옵션: price [[메뉴, 가격]], addr 주소, book 예약, photo 가게 사진, ex 예시 사진 여부
+// 고르는 자리: { id, t, name, sub, pick: [[이름, 설명, { id, 위와 같은 옵션 }], ...] } 순서대로 A안, B안, C안이 된다.
+// id에 코멘트와 추가된 안이 연결되므로 공유 후에는 바꾸지 않는다.
+const days = [
+  { id: 'd1', tab: '1/1', wd: '금', title: '아키하바라', img: 'akiba', alt: '아키하바라 전자상가 거리', items: [
+    ['13:20', '잇수 나리타 도착', '입국 심사, 짐 찾기', { map: '成田国際空港' }],
+    ['14:10', '김형, 도촌 나리타 도착', '입국 심사, 짐 찾기', { map: '成田国際空港' }],
+    ['15:20', '잇수 스카이라이너 탑승', '제1터미널 15:18, 제2터미널 15:22 출발, 우에노 16:09 도착', { link: SKYLINER }],
+    ['16:00', '김형, 도촌 스카이라이너 탑승', '제1터미널 15:58, 제2터미널 16:02 출발, 우에노 16:43 도착. 20분 간격 운행', { link: SKYLINER }],
+    ['16:25', '잇수 호텔 도착', '베스트 웨스턴 호텔 피노 도쿄 아키하바라. 게이세이 우에노역에서 도보 15분. 택트와 합류, 체크인', { map: HOTEL }],
+    ['17:00', '김형, 도촌 호텔 도착', '게이세이 우에노역에서 도보 15분. 전원 합류, 체크인', { map: HOTEL }],
+    ['17:45', '다 같이 외출', '아키하바라로 이동'],
+    { id: 'd1-dinner', t: '18:00', name: '저녁 야키니쿠', sub: '두 곳 모두 1/1 영업 공지 확인. 예약 전', pick: [
+      ['니쿠야 요코초', '와규 무제한 100분, 진열장에서 직접 고르기. 11:30~22:00 영업, 20:00까지 입장', { id: 'nikuya', map: '和牛放題の殿堂 肉屋横丁 秋葉原店', addr: '東京都千代田区外神田1-18-19 BiTO AKIBA 3F', book: 'https://tabelog.com/tokyo/A1310/A131001/13252988/', photo: 'https://tabelog.com/tokyo/A1310/A131001/13252988/dtlphotolst/smp2/', img: 'wagyu', alt: '구이용 와규 예시 사진', ex: 1,
+        price: [['국산소 무제한, 술 포함', '6,300엔'], ['와규 무제한, 음료 포함', '7,300엔'], ['와규 무제한, 술 포함', '8,300엔'], ['고베규 무제한, 음료 포함', '15,000엔']] }],
+      ['유야케코야케', '흑모와규 단품과 무제한. 1/4까지 무휴', { id: 'yuyake', map: '焼肉 ゆう焼けこやけ 湯島3-36-9', addr: '東京都文京区湯島3-36-9', book: 'https://www.hotpepper.jp/strJ003433416/', photo: 'https://tabelog.com/tokyo/A1311/A131101/13279198/dtlphotolst/smp2/', img: 'yakiniku', alt: '야키니쿠 예시 사진', ex: 1,
+        price: [['모둠구이 단품', '3,498엔~'], ['와규 상갈비 단품', '2,508엔'], ['무제한 120분, 술 포함', '7,150엔~'], ['연말 코스, 육회와 고기초밥', '7,980엔']] }]] },
+    { id: 'd1-night', t: '20:00', name: '저녁 먹고 구경, 2차', sub: '전자상가는 일찍 닫을 수 있음', pick: [
+      ['아키하바라 전자상가', '피규어와 오락실 구경', { id: 'denki', map: '秋葉原電気街', addr: '東京都千代田区外神田1丁目 일대', img: 'akiba', alt: '아키하바라 전자상가 거리', price: [['구경', '무료']] }],
+      ['간다묘진 새해 참배', '저녁 참배 시간 당일 확인', { id: 'kanda', map: 'https://www.google.com/maps?cid=17552749546243718283', addr: '東京都千代田区外神田2-16-2', img: 'kanda', alt: '간다묘진 본전', price: [['참배', '무료']] }],
+      ['스카이트리 야경', '1/1 전망대 입장 시간 확인', { id: 'skytree', map: '東京スカイツリー', addr: '東京都墨田区押上1-1-2', link: 'https://www.tokyo-skytree.jp/', img: 'skytree', alt: '밤의 도쿄 스카이트리', price: [['350m 전망대', '1,800엔~'], ['350m, 450m 전망대', '3,000엔~']] }],
+      ['야키토리 2차, 토리사카바', '우에노역 1분, 호텔까지 걸어서 13분. 1/1 14:00~23:00 영업', { id: 'yakitori', map: 'とり酒場 上野駅前店', addr: '東京都台東区上野6-14-6 山田ビル5F', book: 'https://www.hotpepper.jp/strJ004591688/', photo: 'https://www.hotpepper.jp/strJ004591688/photo/', img: 'yakitori', alt: '석쇠에 굽는 닭꼬치 예시 사진', ex: 1, price: [['닭껍질 꼬치', '176엔'], ['츠쿠네', '330엔'], ['생맥주', '299엔'], ['자릿세 안주, 1인', '439엔']] }]] }] },
+  { id: 'd2', tab: '1/2', wd: '토', title: '누마즈와 슈젠지', img: 'bamboo', alt: '슈젠지 대나무숲길', route: [TOYOTA, PORT, KIKUYA], items: [
+    ['8:30', '호텔 출발', '우에노 렌터카 지점으로 이동', { map: TOYOTA }],
+    ['9:00', '렌터카 출발', '운전 택트. 도쿄 출구 정체, 늦어도 9:30 출발'],
+    ['12:30', '누마즈 도착', '점심 가게로 바로 이동', { map: PORT, img: 'numazu', alt: '누마즈항에 정박한 어선' }],
+    { id: 'd2-lunch', t: '12:30', name: '점심 가게', sub: '네 곳 모두 날생선 없는 메뉴 있음', pick: [
+      ['마루텐 미나토점', '항구 앞 해산물 덮밥. 1/2 9:00~21:00 영업, 예약 불가', { id: 'maruten', map: '魚河岸丸天 みなと店', addr: '静岡県沼津市千本港町100-1', link: 'https://uogashi-maruten.co.jp/menu/', img: 'kakiage', alt: '가키아게 덮밥 예시 사진', ex: 1, price: [['해물 가키아게동, 익힘', '1,980엔'], ['마루텐동', '2,530엔'], ['모둠 초밥', '1,980엔']] }],
+      ['우오가시즈시 본점', '큼직한 초밥, 장어와 튀김도 있음. 1/2 11:00~15:00 영업, 14:30 주문 마감, 예약 불가', { id: 'uogashi', map: '沼津魚がし鮨 本店 沼津市春日町47-1', addr: '静岡県沼津市春日町47-1', link: 'https://www.uogashizushi.co.jp/shop/e-shop/numazukou/', img: 'sushi', alt: '모둠 초밥 예시 사진', ex: 1, price: [['모둠 초밥 세키와케', '2,380엔'], ['큰 새우튀김 덮밥, 익힘', '2,980엔'], ['장어덮밥, 익힘', '3,200엔'], ['해산물 덮밥', '3,280엔']] }],
+      ['카이조쿠테이', '항구 안 생선튀김 정식. 연말연시 영업, 1/2 시간은 전화 확인 필요', { id: 'kaizokutei', map: '海賊亭 沼津市千本港町115-4', addr: '静岡県沼津市千本港町115-4', link: 'http://kaizokutei.com/', img: 'ajifry', alt: '전갱이튀김 정식 예시 사진', ex: 1, price: [['전갱이튀김 정식, 익힘', '1,375엔'], ['새우튀김과 안심가스 정식, 익힘', '1,980엔'], ['참치 덮밥', '1,650엔'], ['모둠회 정식', '2,420엔']] }],
+      ['사와야카 함박', '시즈오카 명물 숯불 함박. 1/2 영업, 9:30부터 번호표, 오래 기다릴 수 있음', { id: 'sawayaka', map: 'さわやか 沼津学園通り店', addr: '静岡県沼津市神田町6-26', link: 'https://www.genkotsu-hb.com/shop/detail/235', img: 'hamburg', alt: '철판에 담긴 사와야카 겐코쓰 함박', price: [['겐코쓰 함박 250g', '1,680엔'], ['오니기리 함박 200g', '1,520엔'], ['치즈 함박 170g', '1,300엔']] }]] },
+    { id: 'd2-tour', t: '14:00', name: '오후 관광', pick: [
+      ['이즈 파노라마파크', '로프웨이. 후지산, 스루가만 전망. 상행 막차 16:30', { id: 'panorama', map: PANORAMA, addr: '静岡県伊豆の国市長岡260-1', link: 'https://www.panoramapark.co.jp/', img: 'panorama', alt: '이즈 파노라마파크 로프웨이', price: [['로프웨이 왕복, 휴일', '4,000엔']] }],
+      ['누마즈항 심해수족관', '누마즈항 안. 1/2 9:30~18:00 영업', { id: 'deepsea', map: '沼津港深海水族館', addr: '静岡県沼津市千本港町83', link: 'https://www.numazu-deepsea.com/', img: 'deepsea', alt: '누마즈항 심해수족관 건물', price: [['어른', '2,200엔']] }],
+      ['슈젠지 온천가 산책', '15:00 체크인 후 슈젠지 절, 대나무숲길', { id: 'shuzenji', map: '竹林の小径 修善寺', addr: '静岡県伊豆市修善寺3458-6', img: 'bamboo', alt: '슈젠지 대나무숲길', price: [['산책', '무료']] }]] },
+    ['16:15', '유카이로 기쿠야 체크인', '석식, 조식 포함. 석식 17:30 / 19:45 선착순 선택', { map: KIKUYA, link: 'https://dormy-hotels.com/resort/hotels/kikuya/', img: 'kikuya', alt: '기쿠야의 복도와 정원' }]] },
+  { id: 'd3', tab: '1/3', wd: '일', title: '미시마와 하코네', img: 'hero', alt: '아시노호와 후지산, 하코네신사의 붉은 도리이', items: [
+    ['7:30', '조식과 온천', '조식은 7:30~10:00'],
+    ['10:00', '체크아웃', '미시마로 출발'],
+    { id: 'd3-lunch', t: '11:00', name: '점심 메뉴', pick: [
+      ['장어덮밥, 사쿠라야', '미시마 명물 노포. 1/3 영업', { id: 'unagi', map: 'うなぎ 桜家 三島市広小路町13-2', addr: '静岡県三島市広小路町13-2', link: 'https://sakura-ya.net/', img: 'unagi', alt: '장어덮밥 예시 사진', ex: 1, price: [['장어덮밥 1마리', '5,500엔'], ['장어덮밥 1마리 반', '7,700엔'], ['새우튀김 덮밥', '3,520엔']] }],
+      ['스카이워크 간단 식사', '구경 시간 확보. 오후 코스 A안, B안용', { id: 'skyfood', map: SKYWALK, addr: '静岡県三島市笹原新田313', link: 'https://mishima-skywalk.jp/shop-restaurant/', img: 'skywalk', alt: '미시마 스카이워크와 후지산', price: [['돼지고기 카레', '1,650엔'], ['고기구이 정식', '2,100엔'], ['미시마 고로케', '250엔']] }],
+      ['하코네 소바, 신쇼소바', '하코네 먼저 이동, 호숫가 식사. 오후 코스 C안용. 1/3 영업 확인 필요', { id: 'soba', map: '深生そば 箱根町元箱根6-17', addr: '神奈川県足柄下郡箱根町元箱根6-17', link: 'https://r.gnavi.co.jp/e973000/', img: 'soba', alt: '튀김 소바 예시 사진', ex: 1, price: [['1인 평균', '1,300엔']] }]] },
+    { id: 'd3-tour', t: '12:45', name: '오후 관광 코스', pick: [
+      ['스카이워크와 아시노호', '후지산 전망 현수교, 호숫가 도리이. 현수교 1/3 8:30~17:00', { id: 'sky-ashi', map: SKYWALK, addr: '静岡県三島市笹原新田313', route: [KIKUYA, MISHIMA, SKYWALK, ASHI, KANSUIRO], img: 'skywalk', alt: '미시마 스카이워크와 후지산', price: [['현수교 어른', '1,100엔~']] }],
+      ['스카이워크와 하코네유모토', '현수교, 온천 거리 만주와 어묵', { id: 'sky-yumoto', map: YUMOTO, addr: '神奈川県足柄下郡箱根町湯本', route: [KIKUYA, MISHIMA, SKYWALK, YUMOTO, KANSUIRO], img: 'yumoto', alt: '하코네유모토역', price: [['현수교 어른', '1,100엔~']] }],
+      ['아시노호와 조각의 숲 미술관', '호숫가 도리이, 야외 조각 공원. 미술관 16:30까지 입장', { id: 'ashi-museum', map: '箱根 彫刻の森美術館', addr: '神奈川県足柄下郡箱根町二ノ平1121', route: [KIKUYA, MISHIMA, ASHI, MUSEUM, KANSUIRO], link: 'https://www.hakone-oam.or.jp/', img: 'ashi', alt: '아시노호 물가의 도리이', price: [['미술관 어른', '2,000엔']] }]] },
+    ['16:00', '모토유 간스이로 체크인', '석식, 조식 포함. 늦어도 18:00 전 도착', { map: KANSUIRO, link: 'https://www.kansuiro.co.jp/', img: 'kansuiro', alt: '간스이로 외관' }]] },
+  { id: 'd4', tab: '1/4', wd: '월', title: '집으로', img: 'skyliner', alt: '게이세이 스카이라이너', route: [KANSUIRO, NIPPORI, TOYOTA], items: [
+    ['7:30', '간스이로 출발', '늦어도 8:00 출발'],
+    ['10:20', '닛포리역 도착', '동쪽 출구. 김형, 도촌, 잇수 하차', { map: NIPPORI }],
+    ['10:40', '스카이라이너 탑승', '제2터미널 11:21, 제1터미널 11:23 도착. 놓치면 11:05 열차가 마지막', { link: SKYLINER }],
+    ['11:15', '택트 렌터카 반납', '우에노역앞점, 11:30 마감', { map: TOYOTA }],
+    ['13:15', '김형, 도촌, 잇수 나리타 출발', '체크인 보통 출발 60분 전 마감', { map: '成田国際空港' }]] },
+]
+
+const $ = s => document.querySelector(s), ext = 'target="_blank" rel="noopener"'
+const search = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q)
+const route = r => 'https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=' + encodeURIComponent(r[0]) + '&destination=' + encodeURIComponent(r.at(-1)) + '&waypoints=' + encodeURIComponent(r.slice(1, -1).join('|'))
+const a = (href, text) => href ? `<a class="link" href="${href}" ${ext}>${text}</a>` : ''
+const links = o => { const h = a(o.map && (o.map.startsWith('https://') ? o.map : search(o.map)), '지도') + a(o.route && route(o.route), '운전 경로') + a(o.book, '예약') + a(o.photo, '가게 사진') + a(o.link, '공식 사이트'); return h && `<div class="links">${h}</div>` }
+const thumb = o => o.img ? `<img class="thumb" src="img/${o.img}.jpg" alt="${o.alt}">` : ''
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`)
+const NAMES = ['택트', '김형', '도촌', '잇수']
+const who = `<select name="by" aria-label="이름" required><option value="">이름</option>${NAMES.map(n => `<option>${n}</option>`).join('')}</select>`
+const talk = key => `<details class="talk" data-key="${key}"><summary>코멘트&nbsp;<span class="n"></span></summary><ul></ul><form data-to="comments" data-id="${key}">${who}<input name="text" aria-label="코멘트" placeholder="코멘트" maxlength="300" required autocomplete="off"><button>남기기</button><p class="err" role="alert"></p></form></details>`
+const vote = name => `<div class="vote" role="group" aria-label="투표, ${name}"><p>투표 <span class="v"></span></p>${NAMES.map(n => `<button type="button" data-vote="${n}">${n}</button>`).join('')}<p class="err" role="alert"></p></div>`
+const option = (badge, name, sub, o, key, own = '') => `<li data-opt="${key}"><span class="abc">${badge}안</span><div><h4>${name}</h4><p class="sub">${sub}</p></div>${o.img ? `<div>${thumb(o)}${o.ex ? '<span class="ex">예시</span>' : ''}</div>` : ''}<div class="more">${o.price ? `<dl class="price">${o.price.map(([n, p]) => `<div><dt>${n}</dt><dd>${p}</dd></div>`).join('')}</dl>` : ''}${o.addr ? `<p class="addr">${o.addr}</p>` : ''}${links(o)}${own}${vote(name)}${talk(key)}</div></li>`
+const letter = i => String.fromCharCode(65 + i)
+const pick = p => `<li class="pick" data-slot="${p.id}" data-base="${p.pick.length}"><div class="ask"><span class="t">${p.t}</span><div><h3>${p.name}</h3>${p.sub ? `<p class="sub">${p.sub}</p>` : ''}</div></div><ul class="opts">${p.pick.map(([name, sub, o], i) => option(letter(i), name, sub, o, `${p.id}.${o.id}`)).join('')}</ul>
+<details class="add"><summary>다른 안 추가</summary><form data-to="options" data-id="${p.id}">${who}<input name="name" aria-label="장소나 메뉴 이름" placeholder="장소나 메뉴 이름" maxlength="60" required autocomplete="off"><input name="text" aria-label="설명, 가격" placeholder="설명, 가격 (선택)" maxlength="200" autocomplete="off"><input name="map" type="url" pattern="https://.*" aria-label="구글 지도 링크" placeholder="구글 지도 링크 (없으면 이름으로 검색)" maxlength="500" autocomplete="off"><button>추가</button><p class="err" role="alert"></p></form></details></li>`
+const item = i => i.pick ? pick(i) : `<li class="item"><span class="t">${i[0]}</span><div><h3>${i[1]}</h3><p class="sub">${i[2]}</p>${links(i[3] ?? {})}</div>${thumb(i[3] ?? {})}</li>`
+
+function show() {
+  const d = days.find(x => '#' + x.id === location.hash) || days[0]
+  $('#days').innerHTML = days.map(x => `<a href="#${x.id}"${x === d ? ' aria-current="page"' : ''}>${x.tab}<span>${x.wd}</span></a>`).join('')
+  $('main').innerHTML = `<img class="cover" src="img/${d.img}.jpg" alt="${d.alt}"><div class="head"><h2>${d.title}</h2>${d.route ? `<a class="link" style="margin:0;flex:none" href="${route(d.route)}" ${ext}>운전 경로</a>` : ''}</div><ol>${d.items.map(item).join('')}</ol>`
+  for (const f of document.forms) for (const e of f.elements) if (e.name) e.value = (e.name === 'by' ? mem(localStorage, 'by') : mem(sessionStorage, draft(e))) ?? ''
+  fill()
+}
+
+// 추가된 안, 코멘트, 투표. 이름은 기기에, 쓰던 글은 탭에 기억한다.
+const SHEET = 'https://script.google.com/macros/s/AKfycbyWSguMyWyNuDXWB9-efZP3_ujp7CREJQJPwZyC8dPIMBV83K7bJovFNbQjAD7q2eVu/exec' // sheet/Code.gs를 웹 앱으로 배포한 주소
+let rows = { options: [], comments: [], votes: [] }, pending = [], line = Promise.resolve()
+// 한 줄로 세워 보내야 늦게 온 옛 응답이 새 상태를 덮지 않음
+const sync = body => line = line.catch(() => {}).then(async () => {
+  // 헤더를 붙이면 브라우저가 사전 확인 요청을 보내는데 Apps Script가 답하지 못함
+  const all = await (await fetch(SHEET, { ...body && { method: 'POST', body: JSON.stringify(body) }, signal: AbortSignal.timeout(30000) })).json()
+  if (!Array.isArray(all)) throw Error(all.error)
+  for (const to in rows) rows[to] = all.filter(r => r.to === to)
+  fill()
+})
+const mem = (s, k, v) => { try { return v === undefined ? s.getItem(k) : s.setItem(k, v) } catch {} }
+const draft = e => `${e.form.dataset.id}.${e.name}`
+const del = r => r.by === mem(localStorage, 'by') ? `<button type="button" class="del" data-id="${esc(r.id)}">삭제</button>` : ''
+function fill() {
+  for (const slot of document.querySelectorAll('[data-slot]')) {
+    const list = slot.querySelector('.opts'), mine = rows.options.filter(r => r.slot === slot.dataset.slot)
+    for (const li of list.querySelectorAll('[data-added]')) if (!mine.some(r => r.id === li.dataset.added)) li.remove()
+    mine.forEach((r, i) => {
+      const badge = letter(+slot.dataset.base + i), old = list.querySelector(`[data-added="${CSS.escape(r.id)}"]`)
+      if (old) return old.querySelector('.abc').textContent = badge + '안' // 쓰고 있는 코멘트 칸이 지워지지 않게 다시 그리지 않음
+      const map = String(r.map ?? '').startsWith('https://') ? r.map : search(r.name)
+      list.insertAdjacentHTML('beforeend', option(badge, esc(r.name), `${esc(r.text)}${r.text ? '. ' : ''}${esc(r.by)} 추가`, { map: esc(map) }, 'added.' + esc(r.id), del(r)))
+      list.lastElementChild.dataset.added = r.id
+    })
+  }
+  for (const box of document.querySelectorAll('.talk')) {
+    const mine = rows.comments.filter(r => r.opt === box.dataset.key)
+    box.querySelector('.n').textContent = mine.length || ''
+    box.querySelector('ul').innerHTML = mine.map(r => `<li><b>${esc(r.by)}</b><p>${esc(r.text)}</p>${del(r)}</li>`).join('')
+  }
+  const votes = pending.reduce((all, v) => [...all.filter(r => r.slot !== v.slot || r.by !== v.by), v], rows.votes) // 저장 전인 표도 바로 표시
+  for (const box of document.querySelectorAll('.vote')) {
+    const by = votes.filter(r => r.slot === box.closest('[data-slot]').dataset.slot && r.opt === box.closest('[data-opt]').dataset.opt).map(r => r.by)
+    box.querySelector('.v').textContent = by.length
+    for (const b of box.querySelectorAll('button')) b.setAttribute('aria-pressed', by.includes(b.dataset.vote))
+  }
+}
+document.addEventListener('input', e => {
+  if (e.target.name === 'by') { mem(localStorage, 'by', e.target.value); for (const x of document.querySelectorAll('[name=by]')) x.value = e.target.value }
+  else if (e.target.form) mem(sessionStorage, draft(e.target), e.target.value)
+})
+document.addEventListener('submit', async e => {
+  e.preventDefault()
+  const f = e.target, { to, id } = f.dataset, v = Object.fromEntries([...new FormData(f)].map(([k, x]) => [k, x.trim()])), btn = f.querySelector('button'), err = f.querySelector('.err')
+  if (!(to === 'options' ? v.name : v.text)) return err.textContent = '내용 입력 필요'
+  btn.disabled = true; err.textContent = ''
+  try {
+    await sync({ ...v, to, [to === 'options' ? 'slot' : 'opt']: id })
+    for (const x of f.elements) if (x.name && x.name !== 'by') { x.value = ''; mem(sessionStorage, draft(x), '') }
+  } catch { err.textContent = '저장 실패. 연결 확인 후 다시 시도' }
+  btn.disabled = false
+})
+document.addEventListener('click', async e => {
+  const b = e.target.closest('.del')
+  if (!b) return
+  if (b.textContent === '삭제') return b.textContent = '한 번 더 눌러 삭제'
+  b.disabled = true
+  try { await sync({ del: b.dataset.id }) } catch { b.disabled = false; b.textContent = '삭제' }
+})
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-vote]')
+  if (!b) return
+  const err = b.parentElement.querySelector('.err'), on = b.getAttribute('aria-pressed') === 'true'
+  const v = { to: 'votes', slot: b.closest('[data-slot]').dataset.slot, opt: on ? '' : b.closest('[data-opt]').dataset.opt, by: b.dataset.vote }
+  err.textContent = ''
+  pending.push(v); fill()
+  try { await sync(v) } catch { err.textContent = '투표 실패. 연결 확인 후 다시 시도' }
+  pending = pending.filter(p => p !== v); fill()
+})
+async function connect() {
+  if (!SHEET) return
+  try { await sync(); document.body.classList.add('live') } catch { $('#off').textContent = '투표와 코멘트 불러오기 실패. 새로고침 필요' }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) connect() })
+addEventListener('hashchange', () => {
+  const inTabs = document.activeElement?.closest('#days')
+  show()
+  scrollTo(0, 0)
+  if (inTabs) $('#days [aria-current]').focus({ preventScroll: true }) // 다시 그려도 키보드 위치 유지
+})
+show()
+connect()
+}</script>
+</body>
+</html>
