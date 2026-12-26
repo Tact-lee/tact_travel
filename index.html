@@ -110,7 +110,7 @@ const SKYLINER = 'https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/'
 // 한 줄: [시간, 이름, 설명, { map: 지도 검색어, route: 운전 경유지, link: 공식 사이트, img: 사진, alt }]
 //   더 쓸 수 있는 옵션: price [[메뉴, 가격]], addr 주소, book 예약, photo 가게 사진, ex 예시 사진 여부
 // 고른 자리: { id, t, name, done, pick: [[이름, 설명, { id, 위와 같은 옵션 }], ...] } 순서대로 A안, B안, C안이 된다.
-//   done은 확정된 것. pick의 id나 위의 한 줄 형식. 나머지는 팝업에 들어간다.
+//   done은 확정된 안의 id. 나머지 안은 팝업에 들어간다.
 // id에 코멘트와 추가된 안이 연결되므로 공유 후에는 바꾸지 않는다.
 const days = [
   { id: 'd1', tab: '1/1', wd: '금', title: '아키하바라', img: 'skyliner', alt: '게이세이 스카이라이너', items: [
@@ -121,12 +121,12 @@ const days = [
     ['16:25', '잇수 호텔 도착', '베스트 웨스턴 호텔 피노 도쿄 아키하바라. 게이세이 우에노역에서 도보 15분. 택트와 합류, 체크인', { map: HOTEL }],
     ['17:00', '김형, 도촌 호텔 도착', '게이세이 우에노역에서 도보 15분. 전원 합류, 체크인', { map: HOTEL }],
     ['17:30', '다 같이 외출', '아키하바라로 이동'],
-    { id: 'd1-night', t: '17:45', name: '저녁 전 구경', done: ['denki'], pick: [
+    { id: 'd1-night', t: '17:45', name: '저녁 전 구경', done: 'denki', pick: [
       ['아키하바라 전자상가', '피규어 가게 먼저, 오락실 나중. K-BOOKS 19:00, 만다라케 20:00, 스루가야 21:00, GiGO 오락실 23:30 마감', { id: 'denki', map: '秋葉原電気街', addr: '東京都千代田区外神田1丁目 일대', img: 'akiba', alt: '아키하바라 전자상가 거리', price: [['구경', '무료']] }],
       ['간다묘진 새해 참배', '저녁 참배 시간 당일 확인', { id: 'kanda', map: 'https://www.google.com/maps?cid=17552749546243718283', addr: '東京都千代田区外神田2-16-2', img: 'kanda', alt: '간다묘진 본전', price: [['참배', '무료']] }],
       ['스카이트리 야경', '1/1 전망대 입장 시간 확인', { id: 'skytree', map: '東京スカイツリー', addr: '東京都墨田区押上1-1-2', link: 'https://www.tokyo-skytree.jp/', img: 'skytree', alt: '밤의 도쿄 스카이트리', price: [['350m 전망대', '1,800엔~'], ['350m, 450m 전망대', '3,000엔~']] }],
       ['야키토리, 토리사카바', '우에노역 1분, 호텔까지 걸어서 13분. 1/1 14:00~23:00 영업', { id: 'yakitori', map: 'とり酒場 上野駅前店', addr: '東京都台東区上野6-14-6 山田ビル5F', book: 'https://www.hotpepper.jp/strJ004591688/', photo: 'https://www.hotpepper.jp/strJ004591688/photo/', img: 'yakitori', alt: '석쇠에 굽는 닭꼬치 예시 사진', ex: 1, price: [['닭껍질 꼬치', '176엔'], ['츠쿠네', '330엔'], ['생맥주', '299엔'], ['자릿세 안주, 1인', '439엔']] }]] },
-    { id: 'd1-dinner', t: '20:00', name: '저녁 야키니쿠', done: ['yokocho'], pick: [
+    { id: 'd1-dinner', t: '20:00', name: '저녁 야키니쿠', done: 'yokocho', pick: [
       ['니쿠야 요코초', '와규 무제한 100분, 진열장에서 직접 고르기. 11:30~22:00 영업, 20:00까지 입장', { id: 'nikuya', map: '和牛放題の殿堂 肉屋横丁 秋葉原店', addr: '東京都千代田区外神田1-18-19 BiTO AKIBA 3F', book: 'https://tabelog.com/tokyo/A1310/A131001/13252988/', photo: 'https://tabelog.com/tokyo/A1310/A131001/13252988/dtlphotolst/smp2/', img: 'wagyu', alt: '구이용 와규 예시 사진', ex: 1,
         price: [['국산소 무제한, 술 포함', '6,300엔'], ['와규 무제한, 음료 포함', '7,300엔'], ['와규 무제한, 술 포함', '8,300엔'], ['고베규 무제한, 음료 포함', '15,000엔']] }],
       ['유야케코야케', '흑모와규 단품과 무제한. 1/4까지 무휴', { id: 'yuyake', map: '焼肉 ゆう焼けこやけ 湯島3-36-9', addr: '東京都文京区湯島3-36-9', book: 'https://www.hotpepper.jp/strJ003433416/', photo: 'https://tabelog.com/tokyo/A1311/A131101/13279198/dtlphotolst/smp2/', img: 'yakiniku', alt: '야키니쿠 예시 사진', ex: 1,
@@ -136,31 +136,29 @@ const days = [
   { id: 'd2', tab: '1/2', wd: '토', title: '누마즈와 이즈', img: 'numazu', alt: '누마즈항에 정박한 어선', route: [TOYOTA, UOGASHI, PANORAMA, KIKUYA], items: [
     ['8:30', '호텔 출발', '우에노 렌터카 지점으로 이동', { map: TOYOTA }],
     ['9:00', '렌터카 출발', '운전 택트. 도쿄 출구 정체, 늦어도 9:30 출발'],
-    { id: 'd2-lunch', t: '12:30', name: '점심 가게', done: ['uogashi'], pick: [
+    { id: 'd2-lunch', t: '12:30', name: '점심 가게', done: 'uogashi', pick: [
       ['마루텐 미나토점', '항구 앞 해산물 덮밥. 1/2 9:00~21:00 영업, 예약 불가', { id: 'maruten', map: '魚河岸丸天 みなと店', addr: '静岡県沼津市千本港町100-1', link: 'https://uogashi-maruten.co.jp/menu/', img: 'kakiage', alt: '가키아게 덮밥 예시 사진', ex: 1, price: [['해물 가키아게동, 익힘', '1,980엔'], ['마루텐동', '2,530엔'], ['모둠 초밥', '1,980엔']] }],
       ['우오가시즈시 본점', '큼직한 초밥, 장어와 튀김도 있음. 1/2 11:00~15:00 영업, 14:30 주문 마감, 예약 불가', { id: 'uogashi', map: UOGASHI, addr: '静岡県沼津市春日町47-1', link: 'https://www.uogashizushi.co.jp/shop/e-shop/numazukou/', img: 'sushi', alt: '모둠 초밥 예시 사진', ex: 1, price: [['모둠 초밥 세키와케', '2,380엔'], ['큰 새우튀김 덮밥, 익힘', '2,980엔'], ['장어덮밥, 익힘', '3,200엔'], ['해산물 덮밥', '3,280엔']] }],
       ['카이조쿠테이', '항구 안 생선튀김 정식. 연말연시 영업, 1/2 시간은 전화 확인 필요', { id: 'kaizokutei', map: '海賊亭 沼津市千本港町115-4', addr: '静岡県沼津市千本港町115-4', link: 'http://kaizokutei.com/', img: 'ajifry', alt: '전갱이튀김 정식 예시 사진', ex: 1, price: [['전갱이튀김 정식, 익힘', '1,375엔'], ['새우튀김과 안심가스 정식, 익힘', '1,980엔'], ['참치 덮밥', '1,650엔'], ['모둠회 정식', '2,420엔']] }],
       ['사와야카 함박', '시즈오카 명물 숯불 함박. 1/2 영업, 9:30부터 번호표, 오래 기다릴 수 있음', { id: 'sawayaka', map: 'さわやか 沼津学園通り店', addr: '静岡県沼津市神田町6-26', link: 'https://www.genkotsu-hb.com/shop/detail/235', img: 'hamburg', alt: '철판에 담긴 사와야카 겐코쓰 함박', price: [['겐코쓰 함박 250g', '1,680엔'], ['오니기리 함박 200g', '1,520엔'], ['치즈 함박 170g', '1,300엔']] }]] },
-    { id: 'd2-tour', t: '14:00', name: '오후 관광', done: ['panorama'], pick: [
+    { id: 'd2-tour', t: '14:00', name: '오후 관광', done: 'panorama', pick: [
       ['이즈 파노라마파크', '로프웨이. 후지산, 스루가만 전망. 상행 막차 16:30', { id: 'panorama', map: PANORAMA, addr: '静岡県伊豆の国市長岡260-1', link: 'https://www.panoramapark.co.jp/', img: 'panorama', alt: '이즈 파노라마파크 로프웨이', price: [['로프웨이 왕복, 휴일', '4,000엔']] }],
       ['누마즈항 심해수족관', '누마즈항 안. 1/2 9:30~18:00 영업', { id: 'deepsea', map: '沼津港深海水族館', addr: '静岡県沼津市千本港町83', link: 'https://www.numazu-deepsea.com/', img: 'deepsea', alt: '누마즈항 심해수족관 건물', price: [['어른', '2,200엔']] }],
       ['슈젠지 온천가 산책', '15:00 체크인 후 슈젠지 절, 대나무숲길', { id: 'shuzenji', map: '竹林の小径 修善寺', addr: '静岡県伊豆市修善寺3458-6', img: 'bamboo', alt: '슈젠지 대나무숲길', price: [['산책', '무료']] }]] },
     ['16:15', '유카이로 기쿠야 체크인', '석식, 조식 포함. 석식 17:30 / 19:45 선착순 선택', { map: KIKUYA, link: 'https://dormy-hotels.com/resort/hotels/kikuya/', img: 'kikuya', alt: '기쿠야의 복도와 정원' }]] },
-  { id: 'd3', tab: '1/3', wd: '일', title: '미시마와 하코네', route: [KIKUYA, UNAGI, SKYWALK, ASHI, YUMOTO, KANSUIRO], img: 'hero', alt: '아시노호와 후지산, 하코네신사의 붉은 도리이', items: [
+  { id: 'd3', tab: '1/3', wd: '일', title: '미시마와 하코네', route: [KIKUYA, UNAGI, YUMOTO, KANSUIRO], img: 'kikuya', alt: '기쿠야의 복도와 정원', items: [
     ['7:30', '조식과 온천', '조식은 7:30~10:00'],
     ['10:00', '체크아웃', '미시마로 출발'],
-    { id: 'd3-lunch', t: '11:00', name: '점심 메뉴', done: ['unagi'], pick: [
+    { id: 'd3-lunch', t: '11:00', name: '점심 메뉴', done: 'unagi', pick: [
       ['장어덮밥, 사쿠라야', '미시마 명물 노포. 1/3 영업', { id: 'unagi', map: UNAGI, addr: '静岡県三島市広小路町13-2', link: 'https://sakura-ya.net/', img: 'unagi', alt: '장어덮밥 예시 사진', ex: 1, price: [['장어덮밥 1마리', '5,500엔'], ['장어덮밥 1마리 반', '7,700엔'], ['새우튀김 덮밥', '3,520엔']] }],
       ['스카이워크 간단 식사', '구경 시간 확보. 오후 코스 A안, B안용', { id: 'skyfood', map: SKYWALK, addr: '静岡県三島市笹原新田313', link: 'https://mishima-skywalk.jp/shop-restaurant/', img: 'skywalk', alt: '미시마 스카이워크와 후지산', price: [['돼지고기 카레', '1,650엔'], ['고기구이 정식', '2,100엔'], ['미시마 고로케', '250엔']] }],
       ['하코네 소바, 신쇼소바', '하코네 먼저 이동, 호숫가 식사. 오후 코스 C안용. 1/3 영업 확인 필요', { id: 'soba', map: '深生そば 箱根町元箱根6-17', addr: '神奈川県足柄下郡箱根町元箱根6-17', link: 'https://r.gnavi.co.jp/e973000/', img: 'soba', alt: '튀김 소바 예시 사진', ex: 1, price: [['1인 평균', '1,300엔']] }]] },
-    { id: 'd3-tour', name: '오후 관광 코스', done: [
-      ['12:45', '미시마 스카이워크', '길이 400m 보행자 전용 현수교. 후지산과 스루가만 전망. 1/3 8:30~17:00', { map: SKYWALK, addr: '静岡県三島市笹原新田313', link: 'https://mishima-skywalk.jp/', img: 'skywalk', alt: '미시마 스카이워크와 후지산', price: [['현수교 어른', '1,100엔~']] }],
-      ['14:15', '아시노호, 평화의 토리이', '토리이 바로 앞은 2/10까지 출입금지. 모토하코네 호숫가에서 멀리 보기', { map: ASHI, addr: '神奈川県足柄下郡箱根町元箱根', link: 'https://hakonejinja.or.jp/hakone/first_visit.html', img: 'ashi', alt: '아시노호 물가의 도리이' }],
-      ['15:45', '하코네유모토 온천 거리', '역 앞 상점가 산책. 만주, 어묵 간식. 17:00쯤 닫는 가게 많음. 늦으면 생략', { map: YUMOTO, addr: '神奈川県足柄下郡箱根町湯本', img: 'yumoto', alt: '하코네유모토역' }]], pick: [
-      ['스카이워크와 아시노호', '후지산 전망 현수교, 호숫가 도리이. 현수교 1/3 8:30~17:00', { id: 'sky-ashi', map: SKYWALK, addr: '静岡県三島市笹原新田313', route: [KIKUYA, MISHIMA, SKYWALK, ASHI, KANSUIRO], img: 'skywalk', alt: '미시마 스카이워크와 후지산', price: [['현수교 어른', '1,100엔~']] }],
+    { id: 'd3-tour', t: '13:15', name: '오후 관광 코스', done: 'yumoto', pick: [
+      ['스카이워크와 아시노호', '후지산 전망 현수교, 호숫가 산책. 토리이 앞은 2/10까지 출입금지', { id: 'sky-ashi', map: SKYWALK, addr: '静岡県三島市笹原新田313', route: [KIKUYA, MISHIMA, SKYWALK, ASHI, KANSUIRO], img: 'skywalk', alt: '미시마 스카이워크와 후지산', price: [['현수교 어른', '1,100엔~']] }],
       ['스카이워크와 하코네유모토', '현수교, 온천 거리 만주와 어묵', { id: 'sky-yumoto', map: YUMOTO, addr: '神奈川県足柄下郡箱根町湯本', route: [KIKUYA, MISHIMA, SKYWALK, YUMOTO, KANSUIRO], img: 'yumoto', alt: '하코네유모토역', price: [['현수교 어른', '1,100엔~']] }],
-      ['아시노호와 조각의 숲 미술관', '호숫가 도리이, 야외 조각 공원. 미술관 16:30까지 입장', { id: 'ashi-museum', map: '箱根 彫刻の森美術館', addr: '神奈川県足柄下郡箱根町二ノ平1121', route: [KIKUYA, MISHIMA, ASHI, MUSEUM, KANSUIRO], link: 'https://www.hakone-oam.or.jp/', img: 'ashi', alt: '아시노호 물가의 도리이', price: [['미술관 어른', '2,000엔']] }]] },
-    ['17:00', '모토유 간스이로 체크인', '석식, 조식 포함. 늦어도 18:00 전 도착', { map: KANSUIRO, link: 'https://www.kansuiro.co.jp/', img: 'kansuiro', alt: '간스이로 외관' }]] },
+      ['아시노호와 조각의 숲 미술관', '호숫가 산책, 야외 조각 공원. 미술관 16:30까지 입장. 토리이 앞은 2/10까지 출입금지', { id: 'ashi-museum', map: '箱根 彫刻の森美術館', addr: '神奈川県足柄下郡箱根町二ノ平1121', route: [KIKUYA, MISHIMA, ASHI, MUSEUM, KANSUIRO], link: 'https://www.hakone-oam.or.jp/', img: 'ashi', alt: '아시노호 물가의 도리이', price: [['미술관 어른', '2,000엔']] }],
+      ['하코네유모토 온천 거리', '역 앞 상점가 산책. 만주, 어묵 간식. 17:00쯤 닫는 가게 많음', { id: 'yumoto', map: YUMOTO, addr: '神奈川県足柄下郡箱根町湯本', img: 'yumoto', alt: '하코네유모토역', price: [['산책', '무료']] }]] },
+    ['15:00', '모토유 간스이로 체크인', '석식, 조식 포함. 1/3은 16:30까지 체크인. 저녁 전 온천', { map: KANSUIRO, link: 'https://www.kansuiro.co.jp/', img: 'kansuiro', alt: '간스이로 외관' }]] },
   { id: 'd4', tab: '1/4', wd: '월', title: '집으로', img: 'skyliner', alt: '게이세이 스카이라이너', route: [KANSUIRO, NIPPORI, TOYOTA], items: [
     ['7:30', '간스이로 출발', '늦어도 8:00 출발'],
     ['10:20', '닛포리역 도착', '동쪽 출구. 김형, 도촌, 잇수 하차', { map: NIPPORI }],
@@ -184,9 +182,9 @@ const info = o => `${o.price ? `<dl class="price">${o.price.map(([n, p]) => `<di
 const option = (badge, name, sub, o, key, own = '') => `<li data-opt="${key}"><span class="abc">${badge}안</span><div><h4>${name}</h4><p class="sub">${sub}</p></div>${thumb(o)}<div class="more">${info(o)}${own}${vote(name)}${talk(key)}</div></li>`
 const letter = i => String.fromCharCode(65 + i)
 const item = ([t, name, sub, o = {}], tag = '', more = '') => `<li class="item"><span class="t">${t}</span><div><h3>${tag}${name}</h3><p class="sub">${sub}</p></div>${o.img ? `<div class="photo"><img src="img/${o.img}.jpg" alt="${o.alt}">${o.ex ? '<span class="ex">예시 사진</span>' : ''}</div>` : ''}<div class="more">${info(o)}${more}</div></li>`
-const others = p => `<button type="button" class="open" aria-haspopup="dialog">다른 안 보기</button><dialog closedby="any" aria-label="${p.name}, 다른 안" data-slot="${p.id}" data-base="${p.pick.length}"><div class="top"><h3>${p.name}, 다른 안</h3><button type="button" class="close">닫기</button></div><ul class="opts">${p.pick.map(([name, sub, o], i) => p.done.includes(o.id) ? '' : option(letter(i), name, sub, o, `${p.id}.${o.id}`)).join('')}</ul>
+const others = p => `<button type="button" class="open" aria-haspopup="dialog">다른 안 보기</button><dialog closedby="any" aria-label="${p.name}, 다른 안" data-slot="${p.id}" data-base="${p.pick.length}"><div class="top"><h3>${p.name}, 다른 안</h3><button type="button" class="close">닫기</button></div><ul class="opts">${p.pick.map(([name, sub, o], i) => p.done === o.id ? '' : option(letter(i), name, sub, o, `${p.id}.${o.id}`)).join('')}</ul>
 <details class="add"><summary>다른 안 추가</summary><form data-to="options" data-id="${p.id}">${who}<input name="name" aria-label="장소나 메뉴 이름" placeholder="장소나 메뉴 이름" maxlength="60" required autocomplete="off"><input name="text" aria-label="설명, 가격" placeholder="설명, 가격 (선택)" maxlength="200" autocomplete="off"><input name="map" type="url" pattern="https://.*" aria-label="구글 지도 링크" placeholder="구글 지도 링크 (없으면 이름으로 검색)" maxlength="500" autocomplete="off"><button>추가</button><p class="err" role="alert"></p></form></details></dialog>`
-const pick = p => p.done.map((d, i) => item(Array.isArray(d) ? d : [p.t, ...p.pick.find(x => x[2].id === d)], '<span class="ok">확정</span> ', i === p.done.length - 1 ? others(p) : '')).join('')
+const pick = p => item([p.t, ...p.pick.find(x => x[2].id === p.done)], '<span class="ok">확정</span> ', others(p))
 
 function show() {
   const d = days.find(x => '#' + x.id === location.hash) || days[0]
